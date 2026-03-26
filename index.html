@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Magia — Instrumentos Musicales · Pachuca</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Exo+2:ital,wght@0,200;0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --yellow:     #f5e000;
+    --yellow-dim: #c4b400;
+    --yellow-glow: rgba(245,224,0,0.3);
+    --black:      #050505;
+    --dark:       #0e0e0e;
+    --mid:        #161616;
+    --card:       #121212;
+    --steel:      #242424;
+    --text:       #b8b8b8;
+    --muted:      #555;
+    --white:      #f2f2f2;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+  }
+
+  /* halftone dot pattern background */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(circle, rgba(245,224,0,0.04) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(5,5,5,0.97);
+    border-bottom: 2px solid var(--yellow);
+  }
+  .nav-logo {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.5rem; letter-spacing: 0.08em;
+    color: var(--yellow);
+    text-shadow: 0 0 20px var(--yellow-glow);
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; font-weight: 400;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--yellow); }
+  .nav-cta {
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 700;
+    background: var(--yellow); color: var(--black);
+    padding: .55rem 1.5rem; text-decoration: none;
+    transition: background .3s, box-shadow .3s;
+  }
+  .nav-cta:hover {
+    background: #fff700;
+    box-shadow: 0 0 20px var(--yellow-glow);
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; place-items: center;
+    position: relative; overflow: hidden;
+    text-align: center; padding: 6rem 2rem 4rem;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 50%, rgba(245,224,0,0.06) 0%, transparent 65%),
+      linear-gradient(180deg, #0e0e0e 0%, #050505 100%),
+      url('https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=1800&q=80&fit=crop') center/cover no-repeat;
+    background-blend-mode: normal, multiply, normal;
+  }
+  /* yellow scan lines */
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0; pointer-events: none;
+    background: repeating-linear-gradient(
+      0deg, transparent, transparent 3px,
+      rgba(245,224,0,0.015) 3px, rgba(245,224,0,0.015) 4px
+    );
+  }
+  /* bottom yellow bar */
+  .hero-bar {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(to right, transparent, var(--yellow), transparent);
+  }
+
+  .hero-content { position: relative; z-index: 2; max-width: 900px; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: .6rem;
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--yellow); margin-bottom: 1.5rem;
+    animation: fadeUp .7s ease both;
+  }
+  .hero-tag::before, .hero-tag::after {
+    content: '⚡'; font-size: .7rem;
+  }
+  .hero-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(5rem, 15vw, 11rem);
+    line-height: 0.88; letter-spacing: 0.03em;
+    color: var(--white);
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-title .yellow {
+    color: var(--yellow);
+    text-shadow: 0 0 40px var(--yellow-glow), 0 0 80px rgba(245,224,0,0.15);
+  }
+  .hero-title .stroke {
+    -webkit-text-stroke: 2px var(--yellow);
+    color: transparent;
+  }
+  .hero-tagline {
+    margin-top: 1.5rem;
+    font-size: 1rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); font-weight: 200;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-tagline strong { color: var(--text); font-weight: 400; }
+  .hero-sep {
+    display: flex; align-items: center; gap: 1rem;
+    margin: 2rem auto; max-width: 400px;
+    animation: fadeUp .7s .3s ease both;
+  }
+  .hero-sep::before, .hero-sep::after {
+    content: ''; flex: 1; height: 1px;
+    background: linear-gradient(to right, transparent, var(--yellow));
+  }
+  .hero-sep::after { background: linear-gradient(to left, transparent, var(--yellow)); }
+  .hero-sep span {
+    font-size: .65rem; letter-spacing: .25em; text-transform: uppercase;
+    color: var(--yellow);
+  }
+  .hero-cta {
+    display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+    animation: fadeUp .7s .4s ease both;
+  }
+  .btn-yellow {
+    background: var(--yellow); color: var(--black);
+    padding: .9rem 2.8rem;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 700; border: none; cursor: pointer; text-decoration: none;
+    transition: background .3s, box-shadow .3s, transform .2s;
+  }
+  .btn-yellow:hover {
+    background: #fff700;
+    box-shadow: 0 0 30px var(--yellow-glow);
+    transform: translateY(-2px);
+  }
+  .btn-outline-y {
+    background: transparent; color: var(--yellow);
+    padding: .9rem 2.8rem;
+    font-family: 'Exo 2', sans-serif;
+    font-size: 0.78rem; letter-spacing: 0.18em; text-transform: uppercase;
+    font-weight: 700; border: 2px solid var(--yellow); cursor: pointer; text-decoration: none;
+    transition: background .3s, box-shadow .3s, transform .2s;
+  }
+  .btn-outline-y:hover {
+    background: rgba(245,224,0,0.08);
+    box-shadow: 0 0 20px var(--yellow-glow);
+    transform: translateY(-2px);
+  }
+
+  /* stats floating */
+  .hero-stats {
+    position: absolute; bottom: 3rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 3rem; z-index: 2;
+    animation: fadeUp .8s .6s ease both; opacity: 0;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat-num {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 2rem; color: var(--yellow); line-height: 1;
+  }
+  .hero-stat-label {
+    font-size: .6rem; letter-spacing: .18em; text-transform: uppercase;
+    color: var(--muted); margin-top: .2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee {
+    background: var(--yellow);
+    padding: .65rem 0; overflow: hidden; white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: .85rem; letter-spacing: .12em;
+    color: var(--black); padding: 0 1.8rem;
+  }
+  .marquee-sep { color: rgba(0,0,0,0.3); }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION ── */
+  section { padding: 7rem 3rem; position: relative; z-index: 1; }
+  .section-eyebrow {
+    display: inline-flex; align-items: center; gap: .5rem;
+    font-size: .68rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--yellow); margin-bottom: .6rem;
+  }
+  .section-eyebrow::before { content: '▶'; font-size: .5rem; }
+  .section-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 4rem);
+    letter-spacing: .04em; color: var(--white); line-height: 1;
+  }
+  .section-title .y { color: var(--yellow); }
+  .section-rule {
+    width: 50px; height: 3px; background: var(--yellow);
+    margin: 1rem 0 2.5rem;
+    box-shadow: 0 0 10px var(--yellow-glow);
+  }
+  .centered { text-align: center; }
+  .centered .section-rule { margin: 1rem auto 2.5rem; }
+
+  /* ── CATEGORIES ── */
+  .cats-section { background: var(--dark); }
+  .cats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2px; background: var(--steel);
+    max-width: 1200px; margin: 0 auto;
+  }
+  .cat-card {
+    background: var(--card);
+    padding: 2.5rem 1.5rem;
+    text-align: center; cursor: pointer;
+    transition: background .3s;
+    position: relative; overflow: hidden;
+  }
+  .cat-card::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: var(--yellow);
+    transform: scaleX(0); transition: transform .4s;
+  }
+  .cat-card:hover { background: var(--mid); }
+  .cat-card:hover::before { transform: scaleX(1); }
+  .cat-icon { font-size: 2.5rem; margin-bottom: 1rem; display: block; }
+  .cat-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1rem; letter-spacing: .06em; color: var(--white);
+    margin-bottom: .4rem;
+  }
+  .cat-sub { font-size: .7rem; color: var(--muted); letter-spacing: .08em; }
+
+  /* ── GALLERY ── */
+  .gallery-section { background: var(--black); padding: 7rem 0; }
+  .gallery-header { padding: 0 3rem; margin-bottom: 2.5rem; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: 280px 280px;
+    gap: 3px; padding: 0 3rem;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .g-item {
+    overflow: hidden; position: relative;
+    background: var(--card);
+  }
+  .g-item:first-child { grid-row: 1 / 3; }
+  .g-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .6s ease;
+    filter: brightness(.8) saturate(1.1) grayscale(20%);
+  }
+  .g-item:hover img { transform: scale(1.07); filter: brightness(.9) saturate(1.3) grayscale(0%); }
+  .g-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(5,5,5,.85) 0%, transparent 55%);
+    transition: background .4s;
+  }
+  .g-item:hover .g-overlay {
+    background: linear-gradient(to top, rgba(245,224,0,.25) 0%, transparent 60%);
+  }
+  .g-label {
+    position: absolute; bottom: 0; left: 0; right: 0; padding: 1.2rem;
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.1rem; letter-spacing: .05em; color: var(--white);
+    opacity: 0; transform: translateY(8px);
+    transition: opacity .4s, transform .4s;
+  }
+  .g-item:hover .g-label { opacity: 1; transform: translateY(0); }
+
+  /* ── BRANDS ── */
+  .brands-bar {
+    background: var(--mid);
+    border-top: 1px solid var(--steel);
+    border-bottom: 1px solid var(--steel);
+    padding: 2.5rem 3rem;
+  }
+  .brands-inner { max-width: 1000px; margin: 0 auto; text-align: center; }
+  .brands-label {
+    font-size: .62rem; letter-spacing: .28em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 1.5rem;
+  }
+  .brands-list {
+    display: flex; gap: 3rem; justify-content: center; flex-wrap: wrap; align-items: center;
+  }
+  .brand-name {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.3rem; letter-spacing: .08em;
+    color: var(--steel); transition: color .3s;
+  }
+  .brand-name:hover { color: var(--yellow); }
+
+  /* ── HOURS ── */
+  .hours-section { background: var(--dark); }
+  .hours-inner { max-width: 860px; margin: 0 auto; }
+  .hours-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--steel); margin-top: 2rem; }
+  .day-row {
+    background: var(--card);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 1.5rem;
+  }
+  .day-name {
+    font-family: 'Exo 2', sans-serif;
+    font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+  }
+  .day-time { font-size: .82rem; color: var(--white); }
+  .today-row { background: rgba(245,224,0,0.06); }
+  .today-row .day-name { color: var(--yellow); }
+  .today-chip {
+    font-size: .55rem; letter-spacing: .12em; text-transform: uppercase;
+    background: var(--yellow); color: var(--black);
+    padding: .12rem .45rem; margin-left: .5rem; font-weight: 700;
+  }
+
+  /* ── REVIEWS ── */
+  .reviews-section { background: var(--black); }
+  .reviews-inner { max-width: 1100px; margin: 0 auto; }
+  .reviews-top {
+    display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap;
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem; border-bottom: 1px solid var(--steel);
+  }
+  .rating-big {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 7rem; color: var(--yellow); line-height: 1;
+    text-shadow: 0 0 40px var(--yellow-glow);
+  }
+  .stars-row { color: var(--yellow); font-size: 1.3rem; }
+  .reviews-count { font-size: .75rem; color: var(--muted); letter-spacing: .1em; margin-top: .3rem; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap: 2px; background: var(--steel); }
+  .review-card {
+    background: var(--card); padding: 2rem;
+    transition: background .3s; position: relative;
+  }
+  .review-card:hover { background: var(--mid); }
+  .review-card::after {
+    content: '"';
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 6rem; color: var(--yellow); opacity: .06;
+    position: absolute; top: 0; right: 1rem; line-height: 1;
+  }
+  .r-stars { color: var(--yellow); margin-bottom: .8rem; }
+  .r-text {
+    font-family: 'Exo 2', sans-serif;
+    font-size: .9rem; font-style: italic; line-height: 1.65; color: var(--white);
+  }
+  .r-author {
+    margin-top: 1rem;
+    font-size: .62rem; letter-spacing: .15em; text-transform: uppercase; color: var(--muted);
+  }
+
+  /* ── LOCATION ── */
+  .location-section { background: var(--dark); }
+  .location-inner { max-width: 1100px; margin: 0 auto; }
+  .location-cols { display: grid; grid-template-columns: 1fr 1.5fr; gap: 3rem; align-items: start; }
+  .info-block {
+    border-left: 3px solid var(--yellow);
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+    background: var(--card); margin-bottom: 1.5rem;
+    transition: background .3s;
+    box-shadow: -3px 0 15px rgba(245,224,0,0.1);
+  }
+  .info-block:hover { background: var(--mid); }
+  .info-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.2rem; letter-spacing: .05em; color: var(--white); margin-bottom: .4rem;
+  }
+  .info-text { font-size: .8rem; color: var(--muted); line-height: 1.7; }
+  .info-link {
+    display: inline-flex; align-items: center; gap: .4rem;
+    margin-top: .7rem; font-size: .8rem; color: var(--yellow); text-decoration: none;
+    transition: color .3s;
+  }
+  .info-link:hover { color: #fff700; }
+  .map-wrap { position: relative; }
+  .map-wrap::before {
+    content: ''; position: absolute;
+    top: -6px; left: -6px; right: 6px; bottom: 6px;
+    border: 2px solid var(--yellow); z-index: 0;
+    opacity: .3;
+    box-shadow: 0 0 20px var(--yellow-glow);
+  }
+  .map-frame {
+    width: 100%; height: 400px; position: relative; z-index: 1;
+    filter: grayscale(100%) contrast(1.2) brightness(.6) sepia(10%);
+    transition: filter .4s;
+  }
+  .map-frame:hover { filter: grayscale(60%) contrast(1.1) brightness(.75); }
+
+  /* ── WA FLOAT ── */
+  .wa-float {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+    background: #25d366; color: #fff;
+    width: 60px; height: 60px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.7rem; text-decoration: none;
+    box-shadow: 0 4px 20px rgba(37,211,102,.4);
+    transition: transform .3s, box-shadow .3s;
+    animation: waPop 1s 1.5s ease both; opacity: 0;
+  }
+  .wa-float:hover { transform: scale(1.12); box-shadow: 0 6px 30px rgba(37,211,102,.6); }
+  @keyframes waPop { from{opacity:0;transform:scale(0)} to{opacity:1;transform:scale(1)} }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--black);
+    border-top: 2px solid var(--yellow);
+    padding: 3rem;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 1.8rem; letter-spacing: .08em;
+    color: var(--yellow);
+    text-shadow: 0 0 20px var(--yellow-glow);
+  }
+  .footer-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+  .footer-links a {
+    font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none; transition: color .3s;
+  }
+  .footer-links a:hover { color: var(--yellow); }
+  .footer-copy { font-size: .6rem; color: var(--steel); width: 100%; }
+
+  /* ── REVEAL ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .hero { padding: 5rem 1.5rem 8rem; }
+    .hero-stats { gap: 1.5rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; padding: 0 1.5rem; }
+    .g-item:first-child { grid-row: auto; grid-column: 1/3; }
+    .hours-cols { grid-template-columns: 1fr; }
+    .location-cols { grid-template-columns: 1fr; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">LA <span>MAGIA</span></div>
+  <div class="nav-links">
+    <a href="#categorias">Categorías</a>
+    <a href="#galeria">Galería</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#ubicacion">Ubicación</a>
+  </div>
+  <a href="https://wa.me/527717141227" target="_blank" class="nav-cta">Contáctanos</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bar"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Pachuca de Soto · Hidalgo</div>
+    <h1 class="hero-title">
+      <span class="yellow">LA</span><br>
+      <span class="stroke">MAGIA</span><br>
+      <span style="font-size:0.45em;color:var(--text);letter-spacing:.15em">INSTRUMENTOS MUSICALES</span>
+    </h1>
+    <p class="hero-tagline">La tienda más grande de la región · <strong>Guitarras · Pianos · Baterías · Audio</strong></p>
+    <div class="hero-sep"><span>Desde Pachuca para los músicos</span></div>
+    <div class="hero-cta">
+      <a href="#categorias" class="btn-yellow">Ver Catálogo</a>
+      <a href="https://wa.me/527717141227" target="_blank" class="btn-outline-y">Preguntar disponibilidad</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">+30</div>
+      <div class="hero-stat-label">Años en el mercado</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">#1</div>
+      <div class="hero-stat-label">Tienda de la región</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">100+</div>
+      <div class="hero-stat-label">Marcas disponibles</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="marquee-track">
+    <span class="marquee-item">GUITARRAS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">BAJOS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">BATERÍAS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">TECLADOS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">EQUIPO DE AUDIO</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">VIENTOS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">CUERDAS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">ACCESORIOS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">GUITARRAS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">BAJOS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">BATERÍAS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">TECLADOS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">EQUIPO DE AUDIO</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">VIENTOS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">CUERDAS</span><span class="marquee-sep"> ⚡ </span>
+    <span class="marquee-item">ACCESORIOS</span><span class="marquee-sep"> ⚡ </span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="cats-section" id="categorias">
+  <div style="max-width:1200px;margin:0 auto 3rem" class="reveal">
+    <div class="section-eyebrow">Catálogo</div>
+    <h2 class="section-title">NUESTRAS <span class="y">CATEGORÍAS</span></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="cats-grid reveal">
+    <div class="cat-card">
+      <span class="cat-icon">🎸</span>
+      <div class="cat-name">GUITARRAS</div>
+      <div class="cat-sub">Acústicas · Eléctricas · Clásicas</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🎹</span>
+      <div class="cat-name">TECLADOS</div>
+      <div class="cat-sub">Pianos · Sintetizadores · Órganos</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🥁</span>
+      <div class="cat-name">BATERÍAS</div>
+      <div class="cat-sub">Acústicas · Electrónicas · Pads</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🎺</span>
+      <div class="cat-name">VIENTOS</div>
+      <div class="cat-sub">Trompetas · Saxofones · Flautas</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🔊</span>
+      <div class="cat-name">AUDIO</div>
+      <div class="cat-sub">Amplificadores · Bocinas · Micrófonos</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🎻</span>
+      <div class="cat-name">CUERDAS</div>
+      <div class="cat-sub">Violines · Cellos · Arpas</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🎙️</span>
+      <div class="cat-name">MICRÓFONOS</div>
+      <div class="cat-sub">Profesionales · Condensador · Dinámicos</div>
+    </div>
+    <div class="cat-card">
+      <span class="cat-icon">🎵</span>
+      <div class="cat-name">ACCESORIOS</div>
+      <div class="cat-sub">Cuerdas · Baquetas · Afinadores · Cables</div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery-section" id="galeria">
+  <div class="gallery-header reveal">
+    <div class="section-eyebrow">Galería</div>
+    <h2 class="section-title">NUESTROS <span class="y">INSTRUMENTOS</span></h2>
+    <div class="section-rule"></div>
+  </div>
+  <div class="gallery-grid reveal">
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800&q=80&fit=crop" alt="Guitarras">
+      <div class="g-overlay"></div>
+      <div class="g-label">GUITARRAS ELÉCTRICAS</div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1520523839897-bd0b52f945a0?w=600&q=80&fit=crop" alt="Piano">
+      <div class="g-overlay"></div>
+      <div class="g-label">PIANOS & TECLADOS</div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1519892300165-cb5542fb47c7?w=600&q=80&fit=crop" alt="Batería">
+      <div class="g-overlay"></div>
+      <div class="g-label">BATERÍAS</div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&q=80&fit=crop" alt="Micrófonos">
+      <div class="g-overlay"></div>
+      <div class="g-label">MICRÓFONOS</div>
+    </div>
+    <div class="g-item">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80&fit=crop" alt="Guitarra acústica">
+      <div class="g-overlay"></div>
+      <div class="g-label">GUITARRAS ACÚSTICAS</div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands-bar reveal">
+  <div class="brands-inner">
+    <div class="brands-label">Marcas que manejamos</div>
+    <div class="brands-list">
+      <div class="brand-name">FENDER</div>
+      <div class="brand-name">GIBSON</div>
+      <div class="brand-name">YAMAHA</div>
+      <div class="brand-name">PEARL</div>
+      <div class="brand-name">SHURE</div>
+      <div class="brand-name">ROLAND</div>
+      <div class="brand-name">IBANEZ</div>
+      <div class="brand-name">CASIO</div>
+    </div>
+  </div>
+</div>
+
+<!-- HOURS -->
+<section class="hours-section" id="horarios">
+  <div class="hours-inner reveal">
+    <div class="section-eyebrow">Visítanos</div>
+    <h2 class="section-title">HORARIOS DE <span class="y">ATENCIÓN</span></h2>
+    <div class="section-rule"></div>
+    <div class="hours-cols">
+      <div class="day-row"><span class="day-name">Lunes</span><span class="day-time">10:00 am – 8:00 pm</span></div>
+      <div class="day-row"><span class="day-name">Martes</span><span class="day-time">10:00 am – 8:00 pm</span></div>
+      <div class="day-row"><span class="day-name">Miércoles</span><span class="day-time">10:00 am – 8:00 pm</span></div>
+      <div class="day-row"><span class="day-name">Jueves</span><span class="day-time">10:00 am – 8:00 pm</span></div>
+      <div class="day-row"><span class="day-name">Viernes</span><span class="day-time">10:00 am – 8:00 pm</span></div>
+      <div class="day-row"><span class="day-name">Sábado</span><span class="day-time">10:00 am – 6:00 pm</span></div>
+      <div class="day-row" style="background:var(--card)"><span class="day-name">Domingo</span><span class="day-time" style="color:var(--muted);font-style:italic">Cerrado</span></div>
+      <div class="day-row" style="justify-content:center;background:var(--card)">
+        <a href="tel:7717141227" style="color:var(--yellow);text-decoration:none;font-size:.85rem;letter-spacing:.1em">
+          📞 771 714 1227
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="resenas">
+  <div class="reviews-inner reveal">
+    <div class="section-eyebrow">Lo que dicen</div>
+    <h2 class="section-title">OPINIONES DE <span class="y">CLIENTES</span></h2>
+    <div class="section-rule"></div>
+    <div class="reviews-top">
+      <div class="rating-big">4.5</div>
+      <div>
+        <div class="stars-row">★★★★½</div>
+        <div class="reviews-count">Reseñas en Google Maps · Pachuca, Hgo.</div>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"La mejor tienda de música en Pachuca, tienen de todo. Me ayudaron a elegir mi primera guitarra eléctrica y quedé muy contento."</p>
+        <div class="r-author">— Cliente Google · hace 2 semanas</div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">"Precios accesibles y mucha variedad. Encontré el teclado que buscaba y la atención fue excelente. Los recomiendo al 100%."</p>
+        <div class="r-author">— Cliente Google · hace 1 mes</div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★☆</div>
+        <p class="r-text">"Buen surtido de accesorios y cuerdas. El personal conoce mucho de música, te asesoran bien antes de comprar."</p>
+        <div class="r-author">— Cliente Google · hace 3 semanas</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="ubicacion">
+  <div class="location-inner reveal">
+    <div class="section-eyebrow">Encuéntranos</div>
+    <h2 class="section-title">NUESTRA <span class="y">UBICACIÓN</span></h2>
+    <div class="section-rule"></div>
+    <div class="location-cols">
+      <div>
+        <div class="info-block">
+          <div class="info-title">LA MAGIA</div>
+          <div class="info-text">
+            Calle Vicente Guerrero No. 515<br>
+            Col. Centro, Pachuca de Soto<br>
+            Hidalgo, C.P. 42000
+          </div>
+          <a href="tel:7717141227" class="info-link">📞 771 714 1227</a>
+        </div>
+        <div class="info-block">
+          <div class="info-title">VISÍTANOS</div>
+          <div class="info-text">Estamos en el Centro de Pachuca,<br>a unos pasos del Reloj Monumental.</div>
+          <a href="https://wa.me/527717141227" target="_blank" class="info-link">💬 Escríbenos por WhatsApp</a>
+        </div>
+        <a href="https://wa.me/527717141227" target="_blank" class="btn-yellow" style="display:inline-block;margin-top:.5rem">
+          Preguntar disponibilidad
+        </a>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          class="map-frame"
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3736.8!2d-98.733557!3d20.126543!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85d109ef652737e3%3A0x1dd99a787cd37a46!2sLa%20Magia!5e0!3m2!1ses!2smx!4v1700000000002"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">LA MAGIA</div>
+  <div class="footer-links">
+    <a href="#categorias">Catálogo</a>
+    <a href="#galeria">Galería</a>
+    <a href="#horarios">Horarios</a>
+    <a href="#resenas">Reseñas</a>
+    <a href="#ubicacion">Ubicación</a>
+    <a href="https://wa.me/527717141227" target="_blank">WhatsApp</a>
+  </div>
+  <div class="footer-copy">© 2025 La Magia — Instrumentos Musicales · Pachuca de Soto, Hidalgo · Todos los derechos reservados</div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/527717141227" target="_blank" class="wa-float" title="Contáctanos por WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+  </svg>
+</a>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
